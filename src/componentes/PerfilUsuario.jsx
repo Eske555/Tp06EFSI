@@ -5,6 +5,15 @@ import "../estilos/PerfilUsuario.css"
 function PerfilUsuario({ posts, onSeleccionar }) {
   const [tabActiva, setTabActiva] = useState("publicaciones")
 
+  const handleSeleccionar = (post) => {
+    // Al abrir desde el perfil, el post es mío
+    onSeleccionar({
+      ...post,
+      username: user.username,
+      avatar: user.avatar,
+    })
+  }
+
   return (
     <div className="perfil">
       {/* Header del perfil */}
@@ -93,7 +102,7 @@ function PerfilUsuario({ posts, onSeleccionar }) {
             <div
               key={post.id}
               className="perfil__post"
-              onClick={() => onSeleccionar(post)}
+              onClick={() => handleSeleccionar(post)}
             >
               <img
                 src={post.url}

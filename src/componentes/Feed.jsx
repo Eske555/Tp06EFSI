@@ -13,7 +13,7 @@ function Feed({ posts, onSeleccionar }) {
 
   return (
     <section className="feed">
-      <h2 className="feed__titulo">TRENDiNG</h2>
+      <h2 className="feed__titulo">TRENDING</h2>
       <div className="feed__grilla">
         {posts.map((post) => (
           <PostCard

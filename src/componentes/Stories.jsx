@@ -4,7 +4,7 @@ import "../estilos/Stories.css"
 function Stories() {
   return (
     <section className="stories">
-      <h2 className="stories__titulo">STORiES</h2>
+      <h2 className="stories__titulo">STORIES</h2>
       <div className="stories__lista">
         {storiesUsers.map((story) => (
           <div key={story.id} className="stories__item">

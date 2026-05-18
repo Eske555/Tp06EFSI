@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { comentariosSimulados } from "../datos/user"
+import user from "../datos/user"
 import "../estilos/PostModal.css"
 
 function PostModal({ post, onCerrar }) {
@@ -23,7 +24,7 @@ function PostModal({ post, onCerrar }) {
     if (comentario.trim() === "") return
     const nuevo = {
       id: Date.now(),
-      usuario: post.username,
+      usuario: user.username,
       texto: comentario.trim()
     }
     setComentarios([...comentarios, nuevo])

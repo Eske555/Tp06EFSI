@@ -11,12 +11,12 @@ import "./App.css"
 
 // Avatares y usernames simulados para los posts
 const avatares = [
-  { avatar: "https://i.pravatar.cc/40?img=20", username: "user_name" },
-  { avatar: "https://i.pravatar.cc/40?img=21", username: "user_name" },
-  { avatar: "https://i.pravatar.cc/40?img=22", username: "user_name" },
-  { avatar: "https://i.pravatar.cc/40?img=23", username: "user_name" },
-  { avatar: "https://i.pravatar.cc/40?img=24", username: "user_name" },
-  { avatar: "https://i.pravatar.cc/40?img=25", username: "user_name" },
+  { avatar: "https://i.pravatar.cc/40?img=20", username: "Rageylo" },
+  { avatar: "https://i.pravatar.cc/40?img=21", username: "LoLo" },
+  { avatar: "https://i.pravatar.cc/40?img=22", username: "Trosman" },
+  { avatar: "https://i.pravatar.cc/40?img=23", username: "La Profe" },
+  { avatar: "https://i.pravatar.cc/40?img=24", username: "Under" },
+  { avatar: "https://i.pravatar.cc/40?img=25", username: "Ajami" },
 ]
 
 const fechas = [
