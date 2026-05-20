@@ -25,14 +25,17 @@ const fechas = [
 ]
 
 function App() {
+  // Lista de publicaciones cargadas desde la API
   const [posts, setPosts] = useState([])
+  // Publicación actualmente abierta en el modal (null = modal cerrado)
   const [postSeleccionado, setPostSeleccionado] = useState(null)
+  // Vista activa: "feed", "perfil", "explore", etc.
   const [vistaActual, setVistaActual] = useState("feed")
 
+  // Al montar el componente, trae 12 imágenes de la API y las enriquece con datos simulados
   useEffect(() => {
     const fetchCats = async () => {
       const data = await getCats(12)
-      // Enriquecer cada post con datos simulados
       const postsEnriquecidos = data.map((cat, index) => {
         const userInfo = avatares[index % avatares.length]
         return {
@@ -50,6 +53,7 @@ function App() {
     fetchCats()
   }, [])
 
+  // Cambia la vista activa y cierra el modal si estaba abierto
   const handleNavegar = (vista) => {
     setVistaActual(vista)
     setPostSeleccionado(null)
@@ -57,12 +61,15 @@ function App() {
 
   return (
     <div className="app">
+      {/* Barra superior con logo, búsqueda y acciones */}
       <Header onNavigate={handleNavegar} vistaActual={vistaActual} />
 
       <div className="app__cuerpo">
+        {/* Panel lateral con perfil y navegación */}
         <Sidebar vistaActual={vistaActual} onNavigate={handleNavegar} />
 
         <main className="app__contenido">
+          {/* Vista principal: stories + grilla de publicaciones */}
           {vistaActual === "feed" && (
             <>
               <Stories />
@@ -70,10 +77,12 @@ function App() {
             </>
           )}
 
+          {/* Vista de perfil del usuario emulado */}
           {vistaActual === "perfil" && (
             <PerfilUsuario posts={posts} onSeleccionar={setPostSeleccionado} />
           )}
 
+          {/* Vistas no implementadas: muestra un cartel de "Próximamente" */}
           {(vistaActual === "explore" || vistaActual === "reels" || vistaActual === "igtv" || vistaActual === "notificaciones") && (
             <div className="app__proximamente">
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
@@ -86,6 +95,7 @@ function App() {
         </main>
       </div>
 
+      {/* Modal de detalle: se renderiza solo cuando hay un post seleccionado */}
       {postSeleccionado && (
         <PostModal
           post={postSeleccionado}

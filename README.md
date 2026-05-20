@@ -183,6 +183,12 @@ La navegación entre feed y perfil se maneja cambiando `vistaActual` mediante la
 
 ---
 
+## Repositorio
+
+[https://github.com/Eske555/Tp06EFSI]
+
+---
+
 ## Instrucciones de ejecución
 
 ```bash
@@ -196,5 +202,3 @@ npm run dev
 # 4. Abrir en el navegador
 # http://localhost:5173
 ```
-
-**Requisitos:** Node.js 18+ y npm.

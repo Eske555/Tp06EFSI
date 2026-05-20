@@ -2,14 +2,17 @@ import { useState } from "react"
 import "../estilos/PostCard.css"
 
 function PostCard({ post, onSeleccionar }) {
+  // Estado local: si el usuario dio like a esta tarjeta
   const [liked, setLiked] = useState(false)
 
+  // Alterna el like sin propagar el click al contenedor (que abriría el modal)
   const handleLike = (e) => {
     e.stopPropagation()
     setLiked(!liked)
   }
 
   return (
+    // Al hacer click en la tarjeta, avisa al padre qué post fue seleccionado
     <div className="post-card" onClick={() => onSeleccionar(post)}>
       <div className="post-card__imagen-wrapper">
         <img
@@ -18,6 +21,7 @@ function PostCard({ post, onSeleccionar }) {
           className="post-card__imagen"
           loading="lazy"
         />
+        {/* Overlay con botones que aparece al hacer hover */}
         <div className="post-card__overlay">
           <div className="post-card__acciones">
             <button
@@ -47,6 +51,7 @@ function PostCard({ post, onSeleccionar }) {
           </div>
         </div>
       </div>
+      {/* Footer con avatar y nombre del autor */}
       <div className="post-card__footer">
         <img
           src={post.avatar}

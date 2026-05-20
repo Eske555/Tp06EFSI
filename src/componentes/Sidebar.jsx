@@ -2,6 +2,7 @@ import user from "../datos/user"
 import "../estilos/Sidebar.css"
 
 function Sidebar({ vistaActual, onNavigate }) {
+  // Lista de ítems de navegación con su id, etiqueta e ícono SVG
   const navItems = [
     {
       id: "feed",
@@ -75,7 +76,7 @@ function Sidebar({ vistaActual, onNavigate }) {
         </div>
       </div>
 
-      {/* Stats */}
+      {/* Estadísticas rápidas: seguidores y likes */}
       <div className="sidebar__stats">
         <div className="sidebar__stat">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -94,7 +95,7 @@ function Sidebar({ vistaActual, onNavigate }) {
         </div>
       </div>
 
-      {/* Navegación */}
+      {/* Botones de navegación: resalta el activo con una clase extra */}
       <nav className="sidebar__nav">
         {navItems.map((item) => (
           <button

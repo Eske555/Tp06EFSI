@@ -3,7 +3,8 @@ import "../estilos/Header.css"
 function Header({ onNavigate, vistaActual }) {
   return (
     <header className="header">
-      <div className="header__logo">
+      {/* Logo: al hacer click vuelve al feed */}
+      <div className="header__logo" onClick={() => onNavigate("feed")} style={{ cursor: "pointer" }}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" strokeWidth="2"/>
           <circle cx="12" cy="12" r="4" stroke="white" strokeWidth="2"/>
@@ -12,6 +13,7 @@ function Header({ onNavigate, vistaActual }) {
         <span className="header__logo-text">Instagram</span>
       </div>
 
+      {/* Barra de búsqueda (visual, sin funcionalidad) */}
       <div className="header__search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
           <circle cx="11" cy="11" r="8" stroke="#8899aa" strokeWidth="2"/>
@@ -24,6 +26,7 @@ function Header({ onNavigate, vistaActual }) {
         />
       </div>
 
+      {/* Botones de acción: configuración, cámara, mensajes y nuevo post */}
       <div className="header__actions">
         <button className="header__icon-btn" aria-label="Settings">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -34,7 +37,7 @@ function Header({ onNavigate, vistaActual }) {
         <button className="header__icon-btn" aria-label="Camera">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z" stroke="white" strokeWidth="2"/>
-            <circle cx="12" cy="13" r="4" stroke="white" strokeWidth="2"/>
+            <circle cx="12"  cy="13" r="4" stroke="white" strokeWidth="2"/>
           </svg>
         </button>
         <button className="header__icon-btn" aria-label="Messages">
@@ -43,6 +46,7 @@ function Header({ onNavigate, vistaActual }) {
             <path d="m22 2-7 20-4-9-9-4 20-7Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
+        {/* "New Post" navega al perfil del usuario */}
         <button className="header__new-post" onClick={() => onNavigate("perfil")}>
           <span>+</span> New Post
         </button>

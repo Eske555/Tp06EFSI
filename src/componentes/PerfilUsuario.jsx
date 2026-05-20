@@ -3,10 +3,11 @@ import user from "../datos/user"
 import "../estilos/PerfilUsuario.css"
 
 function PerfilUsuario({ posts, onSeleccionar }) {
+  // Tab activa: "publicaciones", "guardados" o "etiquetados"
   const [tabActiva, setTabActiva] = useState("publicaciones")
 
+  // Al abrir un post desde el perfil, sobreescribe el username y avatar con los del usuario logueado
   const handleSeleccionar = (post) => {
-    // Al abrir desde el perfil, el post es mío
     onSeleccionar({
       ...post,
       username: user.username,
@@ -95,7 +96,7 @@ function PerfilUsuario({ posts, onSeleccionar }) {
         </button>
       </div>
 
-      {/* Grilla de publicaciones */}
+      {/* Grilla de publicaciones: solo se muestra si la tab activa es "publicaciones" */}
       {tabActiva === "publicaciones" && (
         <div className="perfil__grilla">
           {posts.map((post) => (

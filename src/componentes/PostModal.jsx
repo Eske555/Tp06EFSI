@@ -4,12 +4,18 @@ import user from "../datos/user"
 import "../estilos/PostModal.css"
 
 function PostModal({ post, onCerrar }) {
+  // Si el usuario ya dio like en este modal
   const [liked, setLiked] = useState(false)
+  // Contador de likes que se puede incrementar o decrementar
   const [likes, setLikes] = useState(post.likes)
+  // Si el usuario guardó la publicación
   const [guardado, setGuardado] = useState(false)
+  // Texto que el usuario está escribiendo en el input de comentarios
   const [comentario, setComentario] = useState("")
+  // Lista de comentarios (arranca con los simulados y se pueden agregar nuevos)
   const [comentarios, setComentarios] = useState(comentariosSimulados)
 
+  // Suma o resta un like según el estado actual
   const handleLike = () => {
     if (liked) {
       setLikes(likes - 1)
@@ -19,6 +25,7 @@ function PostModal({ post, onCerrar }) {
     setLiked(!liked)
   }
 
+  // Agrega el comentario escrito a la lista y limpia el input
   const handleComentario = (e) => {
     e.preventDefault()
     if (comentario.trim() === "") return
@@ -31,7 +38,7 @@ function PostModal({ post, onCerrar }) {
     setComentario("")
   }
 
-  // Cerrar al hacer click en el backdrop
+  // Cierra el modal solo si el click fue en el fondo oscuro, no en el contenido
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
       onCerrar()
@@ -127,12 +134,12 @@ function PostModal({ post, onCerrar }) {
             </button>
           </div>
 
-          {/* Likes */}
+          {/* Contador de likes actualizado en tiempo real */}
           <div className="modal__likes">
             <strong>{likes.toLocaleString()} likes</strong>
           </div>
 
-          {/* Input comentario */}
+          {/* Input para que el usuario escriba y publique un comentario nuevo */}
           <form className="modal__comentar" onSubmit={handleComentario}>
             <input
               type="text"
